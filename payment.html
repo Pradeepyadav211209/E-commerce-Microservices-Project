@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Stripe Payment</title>
+  <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+
+<h2>Test Payment</h2>
+
+<input id="card-holder-name" placeholder="Name" />
+<div id="card-element"></div>
+<button id="pay-btn">Pay</button>
+
+<script>
+const stripe = Stripe("pk_test_51TLonjH045NOMXvyXu3pSal1BcjrJMgZKiv9J4L9yckKBikYYsCSgc6wR790sk3jyFHa45iTdwhuhtZtLiSfNXDb00TIChNWZ7");
+
+const elements = stripe.elements();
+const card = elements.create("card");
+card.mount("#card-element");
+
+document.getElementById("pay-btn").onclick = async () => {
+
+    // ✅ USE THIS FROM BACKEND RESPONSE
+    const clientSecret = "pi_3TOnvyH045NOMXvy1FAXRTBU_secret_hULig2s38QlJPcqyrEL5i7GqV";
+
+    const result = await stripe.confirmCardPayment(clientSecret, {
+        payment_method: {
+            card: card,
+            billing_details: {
+                name: document.getElementById("card-holder-name").value
+            }
+        }
+    });
+
+    if (result.error) {
+        alert(result.error.message);
+    } else {
+        if (result.paymentIntent.status === "succeeded") {
+            alert("Payment Successful 🎉");
+
+            fetch("http://localhost:8084/api/v1/orders/5/status?status=PAID", {
+                method: "PUT"
+            });
+        }
+    }
+};
+</script>
+
+</body>
+</html>
