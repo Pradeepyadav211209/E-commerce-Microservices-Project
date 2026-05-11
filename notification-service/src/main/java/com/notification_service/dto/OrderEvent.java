@@ -4,10 +4,19 @@ public class OrderEvent {
 
     private Long orderId;
     private String email;
+    private String mobile;
     private String status;
 
     public Long getOrderId() {
         return orderId;
+    }
+
+    public String getMobile() {
+        return mobile;
+    }
+
+    public void setMobile(String mobile) {
+        this.mobile = mobile;
     }
 
     public void setOrderId(Long orderId) {

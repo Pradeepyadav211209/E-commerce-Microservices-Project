@@ -4,7 +4,16 @@ public class OrderEvent {
 
     private Long orderId;
     private String email;
+    private String mobile;
     private String status;
+
+    public String getMobile() {
+        return mobile;
+    }
+
+    public void setMobile(String mobile) {
+        this.mobile = mobile;
+    }
 
     public Long getOrderId() {
         return orderId;
